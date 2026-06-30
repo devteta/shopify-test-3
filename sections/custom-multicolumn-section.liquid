@@ -1,0 +1,204 @@
+{{ 'custom-multicolumn-section.css' | asset_url | stylesheet_tag }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+{%- capture styles -%}
+--padding-top-section: {{ section.settings.padding_top }}px;
+--padding-bottom-section: {{ section.settings.padding_bottom }}px;
+{%- endcapture -%}
+
+<div class="custom-multicolumn-section" id="custom-multicolumn-section-id" style="{{ styles | strip_newlines }}">
+  <div class="custom-multicolumn-section__container"> 
+    
+    <div class="custom-multicolumn-section__wrapper">
+      {% for block in section.blocks %}
+        <div class="custom-multicolumn-section__item-wrapper">
+          {% if block.settings.block_image != blank %}
+            <div class="custom-multicolumn-section__image">
+              <img
+                src="{{ block.settings.block_image | img_url: 'master'}}"
+                alt="{{ block.settings.block_image.alt }}"
+                width="110px"
+                height="110px"
+                loading="lazy"
+              >
+            </div>
+          {% endif %}
+
+          <div class="custom-multicolumn-section__text-content">
+            {% if block.settings.block_heading != blank %}
+              <h3 class="custom-multicolumn-section__heading">
+                {{ block.settings.block_heading }}
+              </h3>
+            {% endif %}
+
+            {% if block.settings.block_subheading != blank %}
+              <div class="custom-multicolumn-section__subheading">
+                {{ block.settings.block_subheading }}
+              </div>
+            {% endif %}
+            {% if block.settings.block_text != blank %}
+              <div class="custom-multicolumn-section__see-more">
+                <span>Mutass többet</span>
+                <img class="caret" src="//nutrimind.hu/cdn/shop/files/NM_show_more_arrow_no-bg.png?v=1724488878" width="12px" height="8px">
+              </div>
+              <div class="custom-multicolumn-section__see-less" style="display: none;">
+                <span>Rejtsd el</span>
+                <img class="caret" src="//nutrimind.hu/cdn/shop/files/NM_hide_arrow_no-bg.png?v=1724488893" width="12px" height="8px">
+              </div>
+              <div class="custom-multicolumn-section__text" style="display: none;">
+                {{ block.settings.block_text }}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="custom-swiper-controls">
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+
+    const wrappers = document.querySelectorAll('.custom-multicolumn-section__item-wrapper');
+
+    wrappers.forEach((wrapper) => {
+      const openBtn = wrapper.querySelector('.custom-multicolumn-section__see-more');
+      const closeBtn = wrapper.querySelector('.custom-multicolumn-section__see-less');
+      const textContent = wrapper.querySelector('.custom-multicolumn-section__text');
+
+      if (openBtn && closeBtn && textContent) {
+        openBtn.addEventListener('click', () => {
+          openBtn.style.display = 'none';
+          closeBtn.style.display = 'flex';
+          textContent.style.display = 'block';
+          if(swiperInstance) swiperInstance.update();
+        });
+
+        closeBtn.addEventListener('click', () => {
+          closeBtn.style.display = 'none';
+          openBtn.style.display = 'flex';
+          textContent.style.display = 'none';
+          if(swiperInstance) swiperInstance.update();
+        });
+      }
+    });
+
+ 
+    let swiperInstance = null;
+    const container = document.querySelector('.custom-multicolumn-section__container');
+    const wrapper = document.querySelector('.custom-multicolumn-section__wrapper');
+    const slides = document.querySelectorAll('.custom-multicolumn-section__item-wrapper');
+
+    function initSwiper() {
+      if (window.innerWidth < 990) {
+        
+        if (!swiperInstance) {
+          
+          container.classList.add('swiper');
+          wrapper.classList.add('swiper-wrapper');
+          slides.forEach(slide => slide.classList.add('swiper-slide'));
+
+          swiperInstance = new Swiper(container, {
+            slidesPerView: 1.1,
+            spaceBetween: 15,
+            autoHeight: true,
+            slidesOffsetBefore: 16, 
+            slidesOffsetAfter: 16,
+            navigation: {
+              nextEl: '.swiper-button-next',
+              prevEl: '.swiper-button-prev',
+            },
+          });
+        }
+      } else {
+        
+        if (swiperInstance) {
+          swiperInstance.destroy(true, true);
+          swiperInstance = null;
+          
+          container.classList.remove('swiper');
+          wrapper.classList.remove('swiper-wrapper');
+          slides.forEach(slide => {
+             slide.classList.remove('swiper-slide');
+             slide.removeAttribute('style');
+          });
+          wrapper.removeAttribute('style'); 
+        }
+      }
+    }
+
+    initSwiper();
+    window.addEventListener('resize', initSwiper);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Custom Multicolumns",
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 64,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Block Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "block_image",
+          "label": "Block Image"
+        },
+        {
+          "type": "text",
+          "id": "block_heading",
+          "label": "Block Heading",
+          "default": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "block_subheading",
+          "label": "Block subheading"
+        },
+        {
+          "type": "richtext",
+          "id": "block_text",
+          "label": "Block Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Multicolumns",
+      "blocks": [{ "type": "item" }, { "type": "item" }, { "type": "item" }]
+    }
+  ]
+}
+{% endschema %}

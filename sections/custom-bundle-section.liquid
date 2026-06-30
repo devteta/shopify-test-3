@@ -1,0 +1,644 @@
+{{ 'section-info-items.css' | asset_url | stylesheet_tag }}
+{%- capture styles -%}
+--background-color: {{ section.settings.background }};
+
+--padding-top-section: {{ section.settings.padding_top }}px;
+--padding-bottom-section: {{ section.settings.padding_bottom }}px;
+
+{%- endcapture -%}
+
+<div class="section-info-items" id="section-info-items-id" style="{{ styles | strip_newlines }}">
+  <div class="section-info-items__container">
+    {% if section.settings.heading != blank %}
+      <div class="section-info-items__heading">
+        <h2>{{ section.settings.heading }}</h2>
+      </div>
+    {% endif %}
+    {% if section.settings.subheading != blank %}
+      <div class="section-info-items__subheading">
+        <h3>{{ section.settings.subheading }}</h3>
+      </div>
+    {% endif %}
+    <div class="section-info-items__products">
+      {% for block in section.blocks %}
+        {% assign prod = block.settings.product %}
+        <div class="section-info-items__product" data-popular-index="{{ block.settings.popular_index }}">
+          <div class="section-info-items__product-wrapper">
+            {% if block.settings.enable_benefit %}
+              <div class="section-info-items__product-benefit">
+                {{ block.settings.benefit }}
+              </div>
+              <div class="section-info-items__product-message">
+                {{ block.settings.message }}
+              </div>
+            {% endif %}
+            <div class="section-info-items__product-image">
+              <img class="js-product-image" src="{{ prod.featured_image | img_url: 'master' }}" alt="{{ prod.name }}">
+            </div>
+
+            <div class="section-info-items__product-title">
+              {% if block.settings.custom_title != blank %}
+                {{ block.settings.custom_title }}
+              {% else %}
+                {{ prod.title }}
+              {% endif %}
+            </div>
+            <div class="section-info-items__product-description">
+              {% if block.settings.custom_description != blank %}
+                {{ block.settings.custom_description }}
+              {% else %}
+                {{ prod.description }}
+              {% endif %}
+            </div>
+            {% if prod.variants.size > 1 %}
+              <div class="section-info-items__product-variants js-variant-buttons">
+                <span class="variant-label" style="display: none;">Válasszon egy lehetőséget</span>
+
+                {% for variant in prod.variants %}
+                  <button
+                    type="button"
+                    class="variant-btn {% if variant == prod.selected_or_first_available_variant %}is-active{% endif %}"
+                    data-variant-id="{{ variant.id }}"
+                    data-price="{{ variant.price }}"
+                    data-image="{{ variant.featured_media | img_url: 'master' }}"
+                    data-currency="{{ cart.currency.iso_code }}"
+                    {% unless variant.available %}
+                      disabled
+                    {% endunless %}
+                  >
+                    {{ variant.title }}
+                  </button>
+                {% endfor %}
+              </div>
+
+              <input
+                type="hidden"
+                name="id"
+                value="{{ prod.selected_or_first_available_variant.id }}"
+              >
+
+            {% else %}
+              <input type="hidden" name="id" value="{{ prod.variants.first.id }}">
+            {% endif %}
+
+            <div class="section-info-items__product-price js-product-price">
+              {{ prod.selected_or_first_available_variant.price | money_with_currency }}
+            </div>
+            <div class="section-info-items__product-form" data-discounts="{{ block.settings.discounts_items }}">
+              <product-form>
+                {% form 'product', prod, id: 'product-form--{{ prod.id }}', class: 'product-form' %}
+                  <input type="hidden" name="id" value="{{ prod.selected_or_first_available_variant.id }}">
+                  <div class="bundler-target-element" data-bndlr-ccid="{{ block.settings.bundler }}"></div>
+                  <button type="submit" class="button"><span>Megrendelem</span></button>
+                {% endform %}
+              </product-form>
+            </div>
+            <div class="section-info-items__delivery-info">
+              {% render 'icon-accordion', icon: 'box' -%}
+              {% comment %} {% render 'icon-delivery' %} {% endcomment %}
+              <span class="section-info-items__guarantee-text">Ingyenes szállítás</span>
+            </div>
+            <div class="section-info-items__delivery-info">
+              {% render 'icon-accordion', icon: 'return' -%}
+              {% comment %} {% render 'icon-guarantee' %} {% endcomment %}
+              <span class="section-info-items__guarantee-text">60 napos garancia</span>
+            </div>
+            <div class="section-info-items__delivery-info">
+              {% render 'icon-accordion', icon: 'truck' -%}
+              {% comment %} {% render 'icon-calendar' %} {% endcomment %}
+              <span class="section-info-items__delivery-text js-delivery-day" id="delivery-time-"
+                >Ekkorra van nálad:
+              </span>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script>
+  const variantGroups = document.querySelectorAll('.js-variant-buttons');
+
+  variantGroups.forEach((group) => {
+    group.addEventListener('click', (event) => {
+      const btn = event.target.closest('.variant-btn');
+      if (!btn || btn.disabled) return;
+
+      const root = group.closest('.section-info-items__product-wrapper');
+      if (!root) return;
+
+      group.querySelectorAll('.variant-btn').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+
+      const variantId = btn.dataset.variantId;
+      root.querySelectorAll('input[name="id"]').forEach((input) => (input.value = variantId));
+
+      const rawPrice = Number(btn.dataset.price);
+      const priceElement = root.querySelector('.js-product-price');
+
+      if (priceElement && !Number.isNaN(rawPrice)) {
+        priceElement.textContent = formatPrice(rawPrice / 100);
+      }
+
+      const image = btn.dataset.image;
+      const imageElement = root.querySelector('.js-product-image');
+      if (imageElement && image && !image.includes('no-image')) {
+        imageElement.src = image;
+      }
+    });
+  });
+
+  function calculateDeliveryDate() {
+    const now = new Date();
+    const currentHour = now.getHours();
+    const currentDay = now.getDay();
+    let deliveryDate = new Date(now);
+
+    if (currentHour >= 14) {
+      if (currentDay === 5) {
+        deliveryDate.setDate(now.getDate() + 3);
+      } else {
+        deliveryDate.setDate(now.getDate() + 1);
+      }
+    }
+
+    function getNextWorkingDay(date) {
+      date.setDate(date.getDate() + 1);
+
+      let day = date.getDay();
+      while (day === 0 || day === 6) {
+        date.setDate(date.getDate() + 1);
+        day = date.getDay();
+      }
+      return date;
+    }
+
+    deliveryDate = getNextWorkingDay(deliveryDate);
+
+    const options = { weekday: 'long' };
+    return deliveryDate.toLocaleDateString('hu-HU', options);
+  }
+  function toggleProductMessageVisibility(productItem) {
+    const messageElement = productItem.querySelector('.section-info-items__product-message');
+    if (!messageElement) {
+      return;
+    }
+
+    const radioInputs = productItem.querySelectorAll('.bndlr-radio-container input[type="radio"]');
+
+    let isMessageVisible = false;
+
+    radioInputs.forEach((input) => {
+      const inputValue = Number(input.value);
+
+      if (input.checked && inputValue > 1) {
+        isMessageVisible = true;
+      }
+    });
+
+    if (isMessageVisible) {
+      messageElement.classList.remove('hiddenn');
+    } else {
+      messageElement.classList.add('hiddenn');
+    }
+
+    //markWarrantyLabel(productItem);
+  }
+
+  function updateAllDeliveryElements() {
+    const deliveryElements = document.querySelectorAll('.js-delivery-day');
+
+    if (deliveryElements.length === 0) {
+      console.warn("Елементи з класом '.js-delivery-day' не знайдені.");
+      return;
+    }
+
+    const deliveryDayHungarian = calculateDeliveryDate();
+
+    deliveryElements.forEach((element) => {
+      element.innerHTML += `${deliveryDayHungarian}`;
+    });
+  }
+  function formatPrice(priceValue) {
+    if (isNaN(priceValue)) {
+      return 'N/A';
+    }
+
+    const integerPart = Math.round(priceValue);
+    const formattedPrice = integerPart.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return `${formattedPrice} Ft`;
+  }
+  function hideMounthlyDiscountItems(item) {
+    const parentElement = item.closest('.section-info-items__product-form');
+    if (!parentElement) return;
+
+    const discountsString = parentElement.getAttribute('data-discounts');
+    let discountArray = [];
+    if (discountsString) {
+      discountArray = discountsString.split(',').map((s) => Number(s.trim()));
+    }
+    const elementValue = Number(item.querySelector('input').value);
+    if (!discountArray.includes(elementValue)) {
+      item.classList.add('hidden');
+    }
+  }
+
+  function updatePriceForSelected(productItem) {
+    const priceElement = productItem.querySelector('.section-info-items__product-price');
+    if (!priceElement) return;
+
+    const checkedInput = productItem.querySelector('.bndlr-radio-container input[type="radio"]:checked');
+    if (!checkedInput) return;
+
+    const selectedContainer = checkedInput.closest('.bndlr-radio-container');
+    if (!selectedContainer) return;
+
+    const priceSourceElement = selectedContainer.querySelector('.bndlr-discounted-price[data-currentprice]');
+    if (priceSourceElement) {
+      const priceInCents = parseFloat(priceSourceElement.getAttribute('data-currentprice'));
+      const priceValue = priceInCents / 100;
+      if (!isNaN(priceValue)) {
+        priceElement.textContent = formatPrice(priceValue);
+      }
+    }
+  }
+
+  function attachBndlrListeners(productItem) {
+    const priceElement = productItem.querySelector('.section-info-items__product-price');
+    if (!priceElement) return;
+
+    const bndlrContainers = productItem.querySelectorAll('.bndlr-radio-container');
+
+    bndlrContainers.forEach((container) => {
+      if (container.dataset.listenersAttached === 'true') {
+        return;
+      }
+
+      container.addEventListener('click', function () {
+        const priceSourceElement = container.querySelector('.bndlr-discounted-price[data-currentprice]');
+
+        if (priceSourceElement) {
+          let selectedValueString = priceSourceElement.getAttribute('data-currentprice');
+
+          if (selectedValueString) {
+            const priceInCents = parseFloat(selectedValueString);
+            let priceValue = priceInCents / 100;
+
+            if (!isNaN(priceValue)) {
+              priceElement.textContent = formatPrice(priceValue);
+            }
+          }
+        }
+        toggleProductMessageVisibility(productItem);
+      });
+
+      container.dataset.listenersAttached = 'true';
+    });
+    toggleProductMessageVisibility(productItem);
+  }
+
+  function markWarrantyLabel(productItem) {
+    const messageElement = productItem.querySelector('.section-info-items__product-message');
+
+    // 1. Визначаємо, чи загалом доступний функціонал гарантії (статична перевірка)
+    const isMessageFunctionalityAvailable = !!messageElement;
+
+    const bndlrContainers = productItem.querySelectorAll('.bndlr-radio-container');
+    const labelHTML = '<div class="bndlr-warranty-label">Garancia</div>';
+
+    bndlrContainers.forEach((container) => {
+      // Ігноруємо приховані елементи-варіанти
+      if (container.classList.contains('hidden')) {
+        container.querySelector('.bndlr-warranty-label')?.remove();
+        return;
+      }
+
+      const input = container.querySelector('input');
+      const inputValue = Number(input?.value);
+      const existingLabel = container.querySelector('.bndlr-warranty-label');
+
+      // 2. Умова для відображення мітки: функціонал існує І значення інпута > 1
+      const shouldHaveLabel = isMessageFunctionalityAvailable && inputValue > 1;
+
+      if (shouldHaveLabel) {
+        // ВАРІАНТ ПОВИНЕН МАТИ ЛЕЙБЛ: додаємо, якщо його немає
+        if (!existingLabel) {
+          container.insertAdjacentHTML('afterbegin', labelHTML);
+        }
+      } else {
+        if (existingLabel) {
+          existingLabel.remove();
+        }
+      }
+    });
+  }
+  function markBestOffer(productItem) {
+    const bndlrContainers = productItem.querySelectorAll('.bndlr-radio-container');
+    let maxPriceInCents = -1;
+    let bestOfferElement = null;
+
+    bndlrContainers.forEach((container) => {
+      if (container.classList.contains('hidden')) {
+        return;
+      }
+
+      const priceElement = container.querySelector('.bndlr-discounted-price[data-currentprice]');
+
+      const existingLabel = container.querySelector('.bndlr-best-offer-label');
+      if (existingLabel) {
+        existingLabel.remove();
+      }
+
+      if (priceElement) {
+        const currentPriceCents = parseFloat(priceElement.getAttribute('data-currentprice'));
+
+        if (!isNaN(currentPriceCents) && currentPriceCents > maxPriceInCents) {
+          maxPriceInCents = currentPriceCents;
+          bestOfferElement = container;
+        }
+      }
+    });
+
+    if (bestOfferElement) {
+      const labelHTML = '<div class="bndlr-best-offer-label">Legjobb ajánlat</div>';
+      bestOfferElement.insertAdjacentHTML('afterbegin', labelHTML);
+    }
+  }
+
+  function markMostPopular(productItem) {
+    const popularIndexString = productItem.getAttribute('data-popular-index');
+
+    if (!popularIndexString) {
+      return;
+    }
+
+    const bndlrContainers = productItem.querySelectorAll('.bndlr-radio-container');
+
+    const targetContainer = Array.from(bndlrContainers).find((container) => {
+      const discountIndex = container.getAttribute('data-discount-index');
+
+      return discountIndex === popularIndexString && !container.classList.contains('hidden');
+    });
+
+    if (targetContainer) {
+      const labelHTML = '<div class="bndlr-popular-label">Legnépszerűbb választás</div>';
+
+      const existingLabel = targetContainer.querySelector('.bndlr-popular-label');
+      if (existingLabel) {
+        existingLabel.remove();
+      }
+
+      targetContainer.insertAdjacentHTML('afterbegin', labelHTML);
+    }
+  }
+
+  function checkAndInjectPriceStructure(productItem) {
+    const originalPriceElement = productItem.querySelector('.section-info-items__product-price');
+    let fallbackPriceNumeric = 0;
+    let fallbackCurrency = 'HUF';
+
+    if (originalPriceElement) {
+      const originalText = originalPriceElement.textContent.trim();
+      const priceMatch = originalText.match(/[\d\.\s,]+/);
+
+      if (priceMatch) {
+        const priceValueString = priceMatch[0].replace(/,/g, '.').replace(/[\s\.]/g, '');
+        fallbackPriceNumeric = parseFloat(priceValueString);
+
+        const currencyMatch = originalText.match(/[A-Za-z]+/);
+        if (currencyMatch) {
+          fallbackCurrency = currencyMatch[0];
+        }
+      }
+    }
+
+    const bndlrContainers = productItem.querySelectorAll('.bndlr-radio-container');
+
+    bndlrContainers.forEach((container) => {
+      const savingsTextElement = container.querySelector('.bndlr-savings-text');
+      let priceElement = container.querySelector('.bndlr-price');
+      hideMounthlyDiscountItems(container);
+
+      if (container.classList.contains('hidden')) {
+        return;
+      }
+
+      if (priceElement && priceElement.querySelector('.bndlr-discounted-price')) {
+        return;
+      }
+
+      let discountedPriceNumeric = 0;
+      let originalPriceNumeric = 0;
+      let currencySymbol = fallbackCurrency;
+
+      if (savingsTextElement) {
+        const text = savingsTextElement.textContent.trim();
+
+        let matchDiscount = text.match(/([\d\.\s]+)\s+helyett:?\s*([\d\.\s]+)([A-Za-z]+)/i);
+        let matchNoDiscount = text.match(/^[\s]*([\d\.\s]+)([A-Za-z]+)[\s]*$/i);
+
+        if (matchDiscount && matchDiscount.length === 4) {
+          originalPriceNumeric = parseFloat(matchDiscount[1].replace(/[\s\.]/g, ''));
+          discountedPriceNumeric = parseFloat(matchDiscount[2].replace(/[\s\.]/g, ''));
+          currencySymbol = matchDiscount[3];
+        } else if (matchNoDiscount && matchNoDiscount.length === 3) {
+          discountedPriceNumeric = parseFloat(matchNoDiscount[1].replace(/[\s\.]/g, ''));
+          originalPriceNumeric = discountedPriceNumeric;
+          currencySymbol = matchNoDiscount[2];
+        }
+      }
+
+      if (discountedPriceNumeric === 0 && fallbackPriceNumeric > 0) {
+        discountedPriceNumeric = fallbackPriceNumeric;
+        originalPriceNumeric = fallbackPriceNumeric;
+        currencySymbol = fallbackCurrency;
+      }
+
+      if (discountedPriceNumeric === 0) {
+        return;
+      }
+
+      const discountedPriceCents = discountedPriceNumeric * 100;
+      const originalPriceCents = originalPriceNumeric * 100;
+
+      const discountedPriceFormatted = discountedPriceNumeric.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1&nbsp;');
+      const originalPriceFormatted = originalPriceNumeric.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1&nbsp;');
+      let newPriceHTML;
+      if (discountedPriceFormatted === originalPriceFormatted) {
+        newPriceHTML = `
+            <span class="bndlr-discounted-price bndlr-money" data-currentprice="${discountedPriceCents}">
+                ${discountedPriceFormatted} ${currencySymbol}
+            </span> 
+        `;
+      } else {
+        newPriceHTML = `
+            <span class="bndlr-discounted-price bndlr-money" data-currentprice="${discountedPriceCents}">
+                ${discountedPriceFormatted} ${currencySymbol}
+            </span> 
+            <span class="bndlr-original-price bndlr-money" data-currentprice="${originalPriceCents}">
+                ${originalPriceFormatted} ${currencySymbol}
+            </span>
+        `;
+      }
+
+      if (!priceElement) {
+        priceElement = document.createElement('div');
+        priceElement.className = 'bndlr-price';
+
+        if (savingsTextElement) {
+          savingsTextElement.insertAdjacentElement('afterend', priceElement);
+        } else {
+          container.insertAdjacentElement('afterbegin', priceElement);
+        }
+      }
+
+      priceElement.innerHTML = newPriceHTML;
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    updateAllDeliveryElements();
+    const productItems = document.querySelectorAll('.section-info-items__product');
+
+    productItems.forEach((item) => {
+      checkAndInjectPriceStructure(item);
+      attachBndlrListeners(item);
+      updatePriceForSelected(item);
+      markBestOffer(item);
+      markMostPopular(item);
+      markWarrantyLabel(item);
+
+      const observer = new MutationObserver((mutationsList, observer) => {
+        const bndlrContainersAdded = item.querySelector('.bndlr-radio-container');
+
+        if (bndlrContainersAdded) {
+          checkAndInjectPriceStructure(item);
+          attachBndlrListeners(item);
+          updatePriceForSelected(item);
+          markBestOffer(item);
+          markMostPopular(item);
+          markWarrantyLabel(item);
+
+          if (item.querySelector('.bndlr-radio-container[data-listeners-attached="true"]')) {
+            observer.disconnect();
+          }
+        }
+      });
+
+      observer.observe(item, { childList: true, subtree: true });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Section bundle items",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Subheading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 64,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "default": 64,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "info_block",
+      "name": "Product block",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "bundler",
+          "label": "Bundler code"
+        },
+        {
+          "type": "text",
+          "id": "discounts_items",
+          "label": "Discounts items",
+          "default": "1,2,3,6",
+          "info": "Enter number of discount element that will get Most Popular label in the widget"
+        },
+        {
+          "type": "number",
+          "id": "popular_index",
+          "label": "Popular index",
+          "default": 2,
+          "info": "Enter number of mounth that will be visible in the widget as the most popular offer. Starts from 0."
+        },
+        {
+          "type": "checkbox",
+          "id": "enable_benefit",
+          "label": "Enable benefit",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "benefit",
+          "label": "Benefit",
+          "default": "Legnépszerűbb ajánlat",
+          "visible_if": "{{ block.settings.enable_benefit }}"
+        },
+        {
+          "type": "text",
+          "id": "message",
+          "label": "Message",
+          "default": "60 napos pénzvisszafizetési garancia",
+          "visible_if": "{{ block.settings.enable_benefit }}"
+        },
+        {
+          "type": "text",
+          "id": "custom_title",
+          "label": "Custom title"
+        },
+        {
+          "type": "text",
+          "id": "custom_description",
+          "label": "Custom description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Section bundle items",
+      "blocks": [
+        {
+          "type": "info_block"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

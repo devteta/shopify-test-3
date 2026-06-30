@@ -1,0 +1,192 @@
+.custom-multicolumn-section {
+  padding-top: var(--padding-top-section);
+  padding-bottom: var(--padding-bottom-section);
+  overflow: hidden;
+}
+
+.custom-multicolumn-section__wrapper {
+  max-width: 1292px;
+  margin: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-column-gap: 15px;
+  grid-row-gap: 15px;
+}
+@media screen and (max-width: 990px) {
+  .custom-multicolumn-section__wrapper {
+    display: flex;
+    grid-gap: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+.custom-multicolumn-section__item-wrapper {
+  display: flex;
+  background: #f6f6f8;
+  border-radius: 10px;
+  padding: 25px;
+  gap: 20px;
+  height: auto;
+  box-sizing: border-box;
+}
+@media screen and (max-width: 990px) {
+  .custom-multicolumn-section__item-wrapper {
+    width: 100%;
+    height: auto;
+    gap: 10px;
+    padding: 10px;
+  }
+}
+
+.custom-multicolumn-section__image {
+  box-shadow: 1px 5px 10px rgba(0, 0, 0, 0.3137254902);
+  max-width: 110px;
+  max-height: 110px;
+  flex-shrink: 0;
+  width: 100%;
+}
+@media screen and (max-width: 990px) {
+  .custom-multicolumn-section__image {
+    max-width: 65px;
+    max-height: 65px;
+  }
+}
+
+.custom-multicolumn-section__image img {
+  border-radius: 5px;
+  width: 110px;
+  height: 110px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  aspect-ratio: 1;
+}
+@media screen and (max-width: 990px) {
+  .custom-multicolumn-section__image img {
+    max-width: 65px;
+    max-height: 65px;
+  }
+}
+
+.custom-multicolumn-section__text-content {
+  width: 100%;
+  height: auto;
+}
+
+.custom-multicolumn-section__text-content h3 {
+  text-transform: uppercase;
+  color: #0e1b4d;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  margin-top: 0;
+}
+@media screen and (max-width: 990px) {
+  .custom-multicolumn-section__text-content h3 {
+    font-size: 17px;
+  }
+}
+
+.custom-multicolumn-section__subheading,
+.custom-multicolumn-section__text {
+  color: #0e1b4d;
+  font-size: 16px;
+  line-height: 1.4;
+}
+@media screen and (max-width: 990px) {
+  .custom-multicolumn-section__subheading,
+  .custom-multicolumn-section__text {
+    font-size: 13px;
+  }
+}
+
+.custom-multicolumn-section__subheading {
+  margin-bottom: 10px;
+}
+
+.custom-multicolumn-section__text {
+  margin-top: 10px;
+}
+
+.custom-multicolumn-section__see-more,
+.custom-multicolumn-section__see-less {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.custom-multicolumn-section__see-more img,
+.custom-multicolumn-section__see-less img {
+  width: 12px;
+  height: 8px;
+}
+
+.custom-multicolumn-section__see-more span,
+.custom-multicolumn-section__see-less span {
+  font-size: 16px;
+  text-align: left;
+  letter-spacing: 0;
+  line-height: 1.2;
+  color: #0e1b4d;
+  text-decoration: underline;
+}
+@media screen and (max-width: 990px) {
+  .custom-multicolumn-section__see-more span,
+  .custom-multicolumn-section__see-less span {
+    font-size: 13px;
+  }
+}
+
+.custom-swiper-controls {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding-top: 20px;
+  gap: 15px;
+}
+
+.swiper-pagination {
+  position: static !important;
+  width: auto !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: #0e1b4d !important;
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+  position: static !important;
+  width: 50px !important;
+  height: 50px !important;
+  margin: 10px 40px !important;
+  color: #0e1b4d !important;
+  border: #0e1b4d 1px solid !important;
+  border-radius: 50px;
+}
+
+.swiper-button-prev::after,
+.swiper-button-next::after {
+  font-size: 20px !important;
+  font-weight: bold;
+}
+
+@media (max-width: 767px) {
+  .custom-multicolumn-section__wrapper {
+    display: flex;
+    grid-gap: 0;
+  }
+  .custom-multicolumn-section__item-wrapper {
+    width: 100%;
+    height: auto;
+  }
+  .custom-swiper-controls {
+    display: flex;
+  }
+  .swiper-slide {
+    display: flex !important;
+  }
+}/*# sourceMappingURL=custom-multicolumn-section.css.map */

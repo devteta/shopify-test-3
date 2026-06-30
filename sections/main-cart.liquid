@@ -1,0 +1,286 @@
+<script>
+  //GLS ParcelShop 4.4
+  (function (_0x8de8e7, _0xf20077) { const _0x41289c = _0xa95b, _0x4355a4 = _0x8de8e7(); while (!![]) { try { const _0x28c7ba = -parseInt(_0x41289c(0x1f7)) / 0x1 * (parseInt(_0x41289c(0x207)) / 0x2) + -parseInt(_0x41289c(0x1ea)) / 0x3 + -parseInt(_0x41289c(0x1f1)) / 0x4 + parseInt(_0x41289c(0x1f5)) / 0x5 * (-parseInt(_0x41289c(0x1ef)) / 0x6) + -parseInt(_0x41289c(0x1eb)) / 0x7 * (parseInt(_0x41289c(0x1e6)) / 0x8) + -parseInt(_0x41289c(0x1fe)) / 0x9 * (parseInt(_0x41289c(0x1f9)) / 0xa) + parseInt(_0x41289c(0x1ff)) / 0xb; if (_0x28c7ba === _0xf20077) break; else _0x4355a4['push'](_0x4355a4['shift']()); } catch (_0x423ef2) { _0x4355a4['push'](_0x4355a4['shift']()); } } }(_0x4f53, 0xdb58f)); function _0xa95b(_0x3b9445, _0x138107) { const _0x463190 = _0x4f53(); return _0xa95b = function (_0x2b5c2a, _0x4a214b) { _0x2b5c2a = _0x2b5c2a - 0x1e2; let _0x66187f = _0x463190[_0x2b5c2a]; return _0x66187f; }, _0xa95b(_0x3b9445, _0x138107); } async function populateCart() { const _0x3d63fb = _0xa95b, _0x54a89e = (function () { let _0x322819 = !![]; return function (_0x385449, _0x9add45) { const _0x392a65 = _0x322819 ? function () { const _0xfab76d = _0xa95b; if (_0x9add45) { const _0xed6fd5 = _0x9add45[_0xfab76d(0x1e2)](_0x385449, arguments); return _0x9add45 = null, _0xed6fd5; } } : function () { }; return _0x322819 = ![], _0x392a65; }; }()), _0x170a95 = (function () { let _0x5647a9 = !![]; return function (_0x183053, _0x48f7b7) { const _0x4e04bf = _0x5647a9 ? function () { const _0x64fb4c = _0xa95b; if (_0x48f7b7) { const _0x38a9e8 = _0x48f7b7[_0x64fb4c(0x1e2)](_0x183053, arguments); return _0x48f7b7 = null, _0x38a9e8; } } : function () { }; return _0x5647a9 = ![], _0x4e04bf; }; }()); function _0x350058() { const _0x402fdf = _0xa95b, _0x27ff4c = localStorage[_0x402fdf(0x1ed)](_0x402fdf(0x202)); if (_0x27ff4c) return JSON[_0x402fdf(0x1e3)](_0x27ff4c); return null; } function _0x63f3ca(_0x3c098e, _0x1a0c3e) { const _0x24ac3b = _0xa95b; localStorage[_0x24ac3b(0x1e5)]('glsCart', JSON['stringify']({ 'attributes': _0x3c098e, 'items': _0x1a0c3e })); } function _0x2dfcff() { const _0x198716 = _0xa95b; localStorage[_0x198716(0x1f3)]('glsCart'); } async function _0x350233() { const _0x4c68ba = _0xa95b, _0x2e576d = _0x54a89e(this, function () { const _0x4256da = _0xa95b; return _0x2e576d['toString']()[_0x4256da(0x1e8)](_0x4256da(0x1fd))[_0x4256da(0x1f2)]()[_0x4256da(0x1fa)](_0x2e576d)[_0x4256da(0x1e8)](_0x4256da(0x1fd)); }); _0x2e576d(); const _0xdbf2e6 = _0x170a95(this, function () { const _0x57899e = _0xa95b; let _0x2ffac2; try { const _0xc9c938 = Function('return\x20(function()\x20' + '{}.constructor(\x22return\x20this\x22)(\x20)' + ');'); _0x2ffac2 = _0xc9c938(); } catch (_0x11695b) { _0x2ffac2 = window; } const _0x39637e = _0x2ffac2['console'] = _0x2ffac2[_0x57899e(0x205)] || {}, _0x28837a = [_0x57899e(0x206), _0x57899e(0x1e7), _0x57899e(0x1f6), _0x57899e(0x204), 'exception', _0x57899e(0x203), _0x57899e(0x1f8)]; for (let _0x410ab1 = 0x0; _0x410ab1 < _0x28837a['length']; _0x410ab1++) { const _0x143dd6 = _0x170a95[_0x57899e(0x1fa)][_0x57899e(0x208)][_0x57899e(0x200)](_0x170a95), _0x1c05c7 = _0x28837a[_0x410ab1], _0x50554f = _0x39637e[_0x1c05c7] || _0x143dd6; _0x143dd6[_0x57899e(0x1f0)] = _0x170a95['bind'](_0x170a95), _0x143dd6[_0x57899e(0x1f2)] = _0x50554f[_0x57899e(0x1f2)][_0x57899e(0x200)](_0x50554f), _0x39637e[_0x1c05c7] = _0x143dd6; } }); _0xdbf2e6(); const _0x18bcfd = await fetch(_0x4c68ba(0x1fc)), _0x54434c = await _0x18bcfd[_0x4c68ba(0x1e4)](); return _0x54434c; } const _0x5e390e = await _0x350233(), _0x4bba14 = _0x350058(); if (!_0x4bba14) return; if (_0x5e390e?.[_0x3d63fb(0x1ec)]?.['glsParcelShopHash'] === _0x4bba14?.[_0x3d63fb(0x1ec)]?.['glsParcelShopHash']) return; document[_0x3d63fb(0x1fb)] = _0x3d63fb(0x209); const _0x249434 = { 'items': _0x4bba14[_0x3d63fb(0x20a)], 'attributes': _0x4bba14['attributes'] }, _0x23ccfc = await fetch('/cart/add.js', { 'method': 'POST', 'headers': { 'Content-Type': 'application/json' }, 'body': JSON[_0x3d63fb(0x1ee)](_0x249434) }), _0x10e49a = await fetch(_0x3d63fb(0x1f4), { 'method': _0x3d63fb(0x201), 'headers': { 'Content-Type': _0x3d63fb(0x1e9) }, 'body': JSON[_0x3d63fb(0x1ee)]({ 'attributes': _0x4bba14?.[_0x3d63fb(0x1ec)] }) }), _0x1b22b1 = await _0x10e49a[_0x3d63fb(0x1e4)](); _0x2dfcff(), location['reload'](); } function _0x4f53() { const _0x34cd16 = ['application/json', '3219477skzWLR', '1421xTvxLb', 'attributes', 'getItem', 'stringify', '6jpPTez', '__proto__', '5839232HLdAJm', 'toString', 'removeItem', '/cart/update.js', '1037055TuaDbH', 'info', '1469994GNOdmq', 'trace', '400560nMurEI', 'constructor', 'cookie', '/cart.js', '(((.+)+)+)+$', '135Cnkjvi', '71733783ipqmbI', 'bind', 'POST', 'glsCart', 'table', 'error', 'console', 'log', '2akEXLs', 'prototype', 'cart=;\x20expires=Thu,\x2001\x20Jan\x201970\x2000:00:00\x20UTC;\x20path=/;', 'items', 'apply', 'parse', 'json', 'setItem', '31984tzxzvx', 'warn', 'search']; _0x4f53 = function () { return _0x34cd16; }; return _0x4f53(); } populateCart();
+</script>
+
+<gls-dpm-dialog country="hu" language="hu" id="big-canvas2"></gls-dpm-dialog>
+
+<cart-items-component class="cart-items-component" data-section-id="{{ section.id }}">
+  <div class="section-background color-{{ section.settings.color_scheme }}"></div>
+  <div class="section color-{{ section.settings.color_scheme }} section--{{ section.settings.section_width }}">
+    <div class="cart-page spacing-style{% if cart.empty? %} cart-page--empty{% endif %}"
+      style="{% render 'spacing-style', settings: section.settings %}">
+      <div class="cart-page__title">
+        {%- content_for 'block', id: 'cart-page-title', type: '_cart-title' %}
+      </div>
+
+      <div class="cart-page__items">
+        {%- content_for 'block', id: 'cart-page-items', type: '_cart-products' %}
+      </div>
+
+      {%- unless cart.empty? -%}
+      <div class="cart-page__summary">
+        {%- content_for 'block', id: 'cart-page-summary', type: '_cart-summary' -%}
+      </div>
+      {%- endunless -%}
+
+      <div class="cart-page__more-blocks">
+        {%- content_for 'blocks' -%}
+      </div>
+    </div>
+  </div>
+</cart-items-component>
+
+{% stylesheet %}
+.cart-page {
+--cart-font-size--2xs: var(--font-size--2xs);
+--cart-font-size--xs: var(--font-size--xs);
+--cart-font-size--sm: var(--font-size--sm);
+--cart-font-size--md: var(--font-size--md);
+--cart-font-size--2xl: var(--font-size--2xl);
+
+display: grid;
+grid-template-columns: 1fr;
+gap: 0 var(--padding-5xl);
+}
+
+.cart-page--empty {
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+}
+
+.cart-page--empty .cart-page__title,
+.cart-page--empty .cart-page__more-blocks {
+margin-top: var(--margin-6xl);
+}
+
+.cart-page__more-blocks {
+width: 100%;
+}
+
+.cart-page--empty .cart-title {
+text-align: center;
+}
+
+.cart-page__main {
+grid-column: 1;
+}
+
+.cart-page__summary {
+padding-top: var(--padding-xl);
+}
+
+@media screen and (min-width: 750px) {
+.cart-page {
+grid-template-columns: 1fr min(50vw, var(--sidebar-width));
+grid-template-rows: min-content min-content 1fr;
+}
+
+.cart-page__summary {
+display: grid;
+height: 100%;
+grid-column: 2;
+grid-row: 1 / -1;
+align-self: stretch;
+grid-template-rows: subgrid;
+padding-top: 0;
+
+/* needed to support blurred effect from hero section */
+position: relative;
+}
+
+.section--page-width .cart-page:has(.cart__container--extend) {
+grid-column: 2 / 4;
+grid-template-columns: 1fr minmax(
+var(--sidebar-width),
+calc((100vw - var(--page-width)) / 2 + var(--sidebar-width))
+);
+}
+
+.cart__container--extend {
+height: 100%;
+}
+}
+
+@media screen and (min-width: 1400px) {
+.cart-page {
+grid-template-columns: 1fr var(--sidebar-width);
+}
+}
+{% endstylesheet %}
+
+{% comment %}
+<script>
+  (function () {
+    const SECTION_ID = 'main-cart';
+    const CONTAINER_SELECTOR = '.cart-items';
+
+    const showLoading = () => {
+      const container = document.querySelector(CONTAINER_SELECTOR);
+      if (container && !document.getElementById('cart-loader')) {
+        container.style.opacity = '0';
+        container.style.pointerEvents = 'none';
+        const loader = document.createElement('div');
+        loader.id = 'cart-loader';
+        loader.innerHTML = `
+          <div style="text-align:center; padding: 20px; font-weight:bold; font-family: sans-serif;">
+            <span class="spinner"></span> Loading...
+          </div>
+          `;
+
+        container.parentNode.insertBefore(loader, container);
+      }
+    };
+    const refreshCartSection = async () => {
+      try {
+        const response = await fetch(`${window.location.pathname}?sections=${SECTION_ID}`);
+        const data = await response.json();
+        const parser = new DOMParser();
+        const htmlDoc = parser.parseFromString(data[SECTION_ID], 'text/html');
+        const newContent = htmlDoc.querySelector(CONTAINER_SELECTOR);
+        const currentContainer = document.querySelector(CONTAINER_SELECTOR);
+        if (newContent && currentContainer) {
+          currentContainer.innerHTML = newContent.innerHTML;
+          currentContainer.style.opacity = '1';
+          currentContainer.style.pointerEvents = 'all';
+          console.log('inserted html');
+          console.log(newContent.querySelector('tbody'));
+          console.dir(newContent.querySelector('tbody'))
+          const rows = newContent.querySelectorAll('tbody tr');
+          console.log('rows', rows);
+          for (let i = 0; i < rows.length; i++) {
+            const keyValue = rows[i].dataset.keyId;
+            for (let j = 0; j < i; j++) {
+              const prevKeyValue = rows[j].dataset.keyId;
+              if (prevKeyValue === keyValue) {
+                console.log(`Знайдено дублікат для: ${keyValue}. Приховуємо перший елемент.`);
+                console.log('row j', rows[j]);
+                rows[j].classList.add = 'hidden';
+                return;
+              }
+            }
+          }
+        }
+      } catch (e) {
+        console.error("error:", e);
+        document.querySelector(CONTAINER_SELECTOR).style.opacity = '1';
+      } finally {
+        const loader = document.getElementById('cart-loader');
+        if (loader) loader.remove();
+        attachImmediateClicks();
+      }
+    };
+
+    const attachImmediateClicks = () => {
+      const btns = document.querySelectorAll('.quantity-button-item');
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          showLoading();
+        }, { once: true });
+      });
+    };
+
+    const originalFetch = window.fetch;
+    window.fetch = async (...args) => {
+      const response = await originalFetch(...args);
+      const url = args[0];
+      if (typeof url === 'string' && (url.includes('/cart/change') || url.includes('/cart/update'))) {
+        response.clone().json().then(() => {
+          refreshCartSection();
+        });
+      }
+      return response;
+    };
+    document.addEventListener('DOMContentLoaded', attachImmediateClicks);
+  })();
+</script> {% endcomment %}
+
+
+
+{% schema %}
+{
+"name": "t:names.cart",
+"disabled_on": {
+"groups": ["header", "footer"]
+},
+"blocks": [
+{
+"type": "@theme"
+},
+{
+"type": "@app"
+},
+{
+"type": "text"
+},
+{
+"type": "icon"
+},
+{
+"type": "image"
+},
+{
+"type": "button"
+},
+{
+"type": "video"
+},
+{
+"type": "group"
+},
+{
+"type": "spacer"
+}
+],
+"settings": [
+{
+"type": "select",
+"id": "section_width",
+"label": "t:settings.width",
+"options": [
+{
+"value": "page-width",
+"label": "t:options.page"
+},
+{
+"value": "full-width",
+"label": "t:options.full"
+}
+],
+"default": "page-width"
+},
+{
+"type": "color_scheme",
+"id": "color_scheme",
+"label": "t:settings.color_scheme",
+"default": "scheme-1"
+},
+{
+"type": "header",
+"content": "t:content.padding"
+},
+{
+"type": "range",
+"id": "padding-block-start",
+"label": "t:settings.top",
+"min": 0,
+"max": 100,
+"step": 1,
+"unit": "px",
+"default": 0
+},
+{
+"type": "range",
+"id": "padding-block-end",
+"label": "t:settings.bottom",
+"min": 0,
+"max": 100,
+"step": 1,
+"unit": "px",
+"default": 0
+}
+]
+}
+{% endschema %}

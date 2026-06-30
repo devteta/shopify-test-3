@@ -1,0 +1,559 @@
+
+<section class="tl-wrapper multicolumn color-{{ section.settings.color_scheme }} gradient{% unless section.settings.background_style == 'none' %} background-{{ section.settings.background_style }}{% endunless %}">
+  <div class="tl-headline" style="font-weight: 700 !important; margin-bottom: 56px !important; text-align: center !important;">{{ section.settings.headline }}</div>
+
+
+
+  {% for block in section.blocks %}
+ 
+    {%- if block.settings.custom_side == 'left' -%}
+      {%- assign side = 0 -%}
+    {%- elsif block.settings.custom_side == 'right' -%}
+      {%- assign side = 1 -%}
+    {%- else -%}
+      {%- assign side = forloop.index | modulo: 2 -%}
+    {%- endif -%}
+    
+    <div class="tl-item tl-{{ side }}" {{ block.shopify_attributes }}>
+   
+      {%- if block.settings.show_period -%}
+        <span class="tl-period tl-period-{{ side }}">{{ block.settings.period }}</span>
+      {%- endif -%}
+
+      <div class="tl-content content-container multicolumn-card">
+        {% if block.settings.icon != blank %}
+          <img src="{{ block.settings.icon | img_url: '80x80' }}" alt="{{ block.settings.title }}" class="tl-icon">
+        {% endif %}
+
+        <h3 class="tl-title">{{ block.settings.title }}</h3>
+        <p class="tl-desc">{{ block.settings.desc }}</p>
+      </div>
+
+      <span class="tl-node"></span>
+    </div>
+  {% endfor %}
+
+ 
+  <div class="tl-cta-wrapper">
+    {%- if section.settings.button_label != blank -%}
+      <a
+        class="tl-cta-button"
+        {% if section.settings.button_link == blank %}
+          role="link" aria-disabled="true"
+        {% else %}
+          href="{{ section.settings.button_link }}"
+        {% endif %}
+      >
+        {{ section.settings.button_label | escape }}
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+
+  .tl-wrapper{
+    position:relative;
+    max-width:1200px;
+    margin:0 auto;
+    padding:60px 20px 40px; 
+  }
+  
+  .tl-headline{
+    text-align:center !important;
+    margin-bottom:56px !important;
+    font-size: 3.5rem !important; 
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    display: block !important;
+    width: 100% !important;
+  }
+  
+
+  .tl-wrapper .tl-headline {
+    font-size: 3.5rem !important;
+  }
+
+  @media screen and (max-width: 749px) {
+    .tl-headline,
+    .tl-wrapper h2.tl-headline {
+      font-size: 32px !important;
+      margin-bottom: 32px !important;
+    }
+  }
+
+
+  .tl-wrapper::before{
+    content:'';
+    position:absolute;
+    left:50%;
+    top:280px;
+    bottom:150px; 
+    width:3px;
+    background: #a3195b;
+    transform:translateX(-50%);
+    z-index:1;
+  }
+
+ 
+  .tl-item{
+    position:relative;
+    width:50%;
+    padding:15px 15px 15px 0;
+    margin:0 0 8px;
+    text-align:right;
+    box-sizing:border-box;
+  }
+  .tl-item.tl-1{
+    left:50%;
+    padding:15px 0 15px 15px;
+    margin:0 0 8px;
+    text-align:left;
+    box-sizing:border-box;
+  }
+
+
+  .tl-item.tl-0 .tl-content{
+    text-align:right !important;
+  }
+  .tl-item.tl-1 .tl-content{
+    text-align:left !important;
+  }
+
+
+  .tl-content{
+    width:100%;
+    z-index:2;
+    display:flex;
+    flex-direction:column;
+    min-height:200px;
+    position:relative;
+  }
+
+
+  .multicolumn.background-primary .content-container,
+  .background-primary .tl-content.content-container {
+    background:#0e1b4d;
+    color: #ffffff;
+  }
+  
+ 
+  .tl-wrapper:not(.background-primary) .tl-content{
+    background: 191,191,191;
+    color: #0e1b4d;
+  }
+  
+
+  .tl-content:hover{
+    transform:translateY(-4px);
+  }
+  
+  .tl-icon{
+    width:60px;
+    height:60px;
+    margin-bottom:12px;
+    background: #FFFFFF;
+    border-radius: 8px;
+    padding: 8px;
+    box-sizing: border-box;
+  }
+
+  .tl-item.tl-0 .tl-icon{
+    margin-left:auto;
+    margin-right:0;
+  }
+  
+ 
+  .tl-item.tl-1 .tl-icon{
+    margin-left:0;
+    margin-right:auto;
+  }
+
+ 
+  .tl-period{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    font-weight:800;
+    font-size:22px;
+    color: #a3195b;
+    background: #ffffff;
+    padding:4px 12px;
+    border:2px solid #a3195b;
+    border-radius:30px;
+    white-space:nowrap;
+    z-index:4;
+  }
+
+
+  .tl-period.tl-period-0{
+    left:calc(100% + 25px);
+  }
+
+  .tl-period.tl-period-1{
+    right:calc(100% + 25px);
+    left:auto;
+  }
+
+  @media(max-width:767px){
+    .tl-period{
+      position:static !important;
+      left:auto !important; 
+      right:auto !important;
+      transform:none !important;
+      display:block !important;
+      font-weight:800;
+      font-size:22px;
+      color: #a3195b;
+      background: #ffffff;
+      padding:4px 12px;
+      border:2px solid #a3195b;
+      border-radius:30px;
+      text-align:center;
+      margin:0 auto 8px auto;
+      width:fit-content;
+      z-index:4;
+    }
+  }
+
+  .tl-title{
+    font-weight:700;
+    font-size:18px;
+    margin:0 0 6px;
+  
+    color: inherit;
+    line-height:1.3;
+    min-height:48px;
+    display:flex;
+    align-items:center;
+    text-transform: uppercase;
+  }
+  
+  .tl-desc{
+    margin:0;
+    font-size:15px;
+    line-height:1.4;
+    
+    color: inherit;
+    opacity: 0.9;
+    flex-grow:1;
+    display:flex;
+    align-items:flex-start;
+  }
+
+  .tl-item.tl-0 .tl-title,
+  .tl-item.tl-0 .tl-desc{
+    justify-content:flex-end;
+    text-align:right;
+  }
+  
+  
+  .tl-item.tl-1 .tl-title,
+  .tl-item.tl-1 .tl-desc{
+    justify-content:flex-start;
+    text-align:left;
+  }
+
+
+  .tl-node{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:20px;
+    height:20px;
+    border:3px solid #a3195b;
+    background: #FFFFFF;
+    border-radius:50%;
+    z-index:3;
+    right:-10px;
+    transition:all 0.4s ease;
+  }
+  .tl-item.tl-1 .tl-node{
+    left:-10px;
+    right:auto;
+  }
+
+ 
+  .tl-node.active{
+    background: #a3195b;
+    transform:translateY(-50%) scale(1.1);
+    box-shadow:0 0 15px #a3195b66;
+  }
+
+
+  .tl-cta-wrapper{
+    text-align: center;
+    margin-top: 40px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .tl-cta-button{
+    display: inline-block;
+    background: #a3195b;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 16px 32px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 25px #a3195b4d;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tl-cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, #ffffff33, transparent);
+    transition: left 0.5s;
+  }
+
+  .tl-cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 35px #a3195b66;
+    opacity: 0.9;
+  }
+
+  .tl-cta-button:hover::before {
+    left: 100%;
+  }
+
+  .tl-cta-button:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 20px #a3195b4d;
+  }
+  .multicolumn-card{
+    padding: 15px;
+    background: linear-gradient(45deg, #030b16, #0d2a54) !important;
+    border-radius: 10px;
+  }
+
+
+  @media(max-width:767px){
+    .tl-wrapper{
+      padding:30px 20px 20px;
+    }
+    .tl-wrapper::before{ 
+      left:20px; 
+      top:180px;
+      bottom:80px;
+    }
+    .tl-item,
+    .tl-item.tl-1{
+      width:100%;
+      left:0;
+      padding:12px 0 12px 35px;
+      text-align:left;
+      margin:0 0 5px;
+    }
+
+    .tl-item .tl-content,
+    .tl-item.tl-1 .tl-content{
+      text-align:left !important;
+    }
+    .tl-node{ 
+      left:-10px; 
+      right:auto; 
+    }
+    .tl-content{
+      padding:20px 18px;
+      border-radius:10px;
+      min-height:180px;
+    }
+    .tl-title{
+      font-size:16px;
+      min-height:40px;
+    }
+    .tl-desc{
+      font-size:14px;
+    }
+    .tl-icon{
+      width:50px;
+      height:50px;
+      margin-bottom:8px;
+      background: #FFFFFF;
+      border-radius: 6px;
+      padding: 6px;
+      box-sizing: border-box;
+    }
+
+    .tl-item.tl-0 .tl-icon,
+    .tl-item.tl-1 .tl-icon{
+      margin-left:0;
+      margin-right:auto;
+    }
+    .tl-headline{
+      margin-bottom:20px;
+    }
+
+    
+    .tl-cta-wrapper{
+      margin-top: 30px;
+    }
+    
+    .tl-cta-button{
+      padding: 14px 28px;
+      font-size: 15px;
+      width: 90%;
+      max-width: 300px;
+    }
+  }
+</style>
+
+
+{% schema %}
+{
+  "name": "Timeline blocks",
+  "tag": "section",
+  "class": "tl-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Főcím",
+      "default": "🔥 FOKOZOTT VÉRKERINGÉSSEL ELÉRHETŐ EREDMÉNYEK"
+    },
+    {
+      "type": "select",
+      "id": "background_style",
+      "options": [
+        {
+          "value": "none",
+          "label": "Nincs"
+        },
+        {
+          "value": "primary",
+          "label": "Primary"
+        }
+      ],
+      "default": "primary",
+      "label": "Háttér stílus"
+    },
+    {
+      "type": "header",
+      "content": "CTA gomb beállítások"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Gomb szövege",
+      "default": "MUTASD AZ AJÁNLATOKAT",
+      "info": "Ha üresen hagyod, a gomb nem jelenik meg"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Gomb linkje"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Színséma",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Idővonal-elem",
+      "settings": [
+        { 
+          "type": "image_picker", 
+          "id": "icon", 
+          "label": "Ikon" 
+        },
+        {
+          "type": "checkbox",
+          "id": "show_period",
+          "label": "Időszak elem megjelenítése",
+          "default": true
+        },
+        { 
+          "type": "text", 
+          "id": "period", 
+          "label": "Időszak / címke", 
+          "default": "Azonnali",
+          "info": "Csak akkor jelenik meg, ha az 'Időszak elem megjelenítése' be van kapcsolva"
+        },
+        {
+          "type": "select",
+          "id": "custom_side",
+          "label": "Kártya pozíciója (asztali nézet)",
+          "options": [
+            {
+              "value": "auto",
+              "label": "Automatikus (váltakozó)"
+            },
+            {
+              "value": "left",
+              "label": "Bal oldal"
+            },
+            {
+              "value": "right",
+              "label": "Jobb oldal"
+            }
+          ],
+          "default": "auto",
+          "info": "Mobilon mindig egymás alatt jelennek meg"
+        },
+        { 
+          "type": "text", 
+          "id": "title", 
+          "label": "Cím", 
+          "default": "Címsor" 
+        },
+        { 
+          "type": "textarea", 
+          "id": "desc", 
+          "label": "Leírás", 
+          "default": "Rövid leírás…" 
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    { "name": "Timeline blocks (Scheme 1)" }
+  ]
+}
+{% endschema %}
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const timelineItems = document.querySelectorAll('.tl-item');
+  const nodes = document.querySelectorAll('.tl-node');
+  
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const node = entry.target.querySelector('.tl-node');
+      if (entry.isIntersecting) {
+       
+        node.classList.add('active');
+      } else {
+        
+        node.classList.remove('active');
+      }
+    });
+  }, {
+    threshold: 0.5, 
+    rootMargin: '-10% 0px -10% 0px' 
+  });
+
+ 
+  timelineItems.forEach(item => {
+    observer.observe(item);
+  });
+});
+</script>
